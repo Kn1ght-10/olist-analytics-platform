@@ -1,0 +1,19 @@
+{
+  "orders": 100000,
+  "customers": 94096,
+  "states": 27,
+  "revenue": 14999560.04,
+  "aov": 151.51,
+  "late_rate": 0.0813,
+  "one_star_multiplier": 6.9,
+  "late_avg_score": 2.38,
+  "ontime_avg_score": 4.28,
+  "late_revenue": 1183352.91,
+  "revenue_at_risk": 701379.61,
+  "top_decile_revenue_share": 0.309,
+  "top_segment_revenue_share": 0.295,
+  "top_segment_customer_share": 0.166,
+  "repeat_rate": 0.0505,
+  "worst_state": "PB",
+  "worst_state_late_rate": 0.099
+}

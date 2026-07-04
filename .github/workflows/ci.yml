@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate sample data (seeded)
+        run: python scripts/generate_sample_data.py --orders 8000 --out data/raw
+      - name: Load raw data into DuckDB
+        run: python ingest/load_raw.py --raw-dir data/raw --db data/olist.duckdb
+      - name: dbt build (models + all data-quality tests)
+        run: cd dbt && dbt build --profiles-dir .
+      - name: Compute insights
+        run: python scripts/compute_insights.py --db data/olist.duckdb
+      - name: Python unit tests
+        run: pytest tests/ -v

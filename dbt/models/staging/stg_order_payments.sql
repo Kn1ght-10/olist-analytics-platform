@@ -1,0 +1,8 @@
+select
+    order_id,
+    cast(payment_sequential as integer)   as payment_sequential,
+    lower(payment_type)                   as payment_type,
+    cast(payment_installments as integer) as payment_installments,
+    cast(payment_value as decimal(10, 2)) as payment_value
+from {{ source('raw', 'order_payments') }}
+where lower(payment_type) != 'not_defined'

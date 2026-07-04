@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Analytics-ready order fact table (one row per order).
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: payment_value
+        tests: [not_null]
+
+  - name: fct_order_items
+    description: Item-grain fact with product category and seller geography.
+    columns:
+      - name: order_id
+        tests: [not_null]
+      - name: product_category
+        tests: [not_null]
+
+  - name: dim_customers
+    description: One row per real person (customer_unique_id) with lifetime metrics.
+    columns:
+      - name: customer_unique_id
+        tests: [unique, not_null]
+      - name: lifetime_orders
+        tests: [not_null]
+      - name: cohort_month
+        tests: [not_null]
+
+  - name: mart_daily_kpis
+    description: Daily executive KPIs - orders, revenue, AOV, late rate, review score.
+    columns:
+      - name: purchase_date
+        tests: [unique, not_null]
+      - name: revenue
+        tests: [not_null]
+
+  - name: mart_cohort_retention
+    description: Monthly cohort retention matrix on customer_unique_id.
+    columns:
+      - name: cohort_size
+        tests: [not_null]
+      - name: retention_rate
+        tests: [not_null]
+
+  - name: mart_rfm_segments
+    description: RFM quintile scores and named segments per customer.
+    columns:
+      - name: customer_unique_id
+        tests: [unique, not_null]
+      - name: rfm_segment
+        tests:
+          - not_null
+          - accepted_values:
+              values: [champions, big_spenders_recent, recent_customers, at_risk_high_value, hibernating, needs_attention]
+
+  - name: mart_delivery_review_impact
+    description: Review-score distribution for late vs on-time deliveries - the CX cost of missing the delivery estimate.
+    columns:
+      - name: delivery_bucket
+        tests:
+          - unique
+          - not_null
+          - accepted_values:
+              values: [late, on_time]
+
+  - name: mart_state_performance
+    description: Orders, revenue, delivery SLA, and satisfaction by customer state.
+    columns:
+      - name: customer_state
+        tests: [unique, not_null]
